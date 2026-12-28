@@ -1,0 +1,24 @@
+# Defaults; Terraform overrides these from modules/app/main.tf
+image:
+  repository: public.ecr.aws/nginx/nginx
+  tag: stable
+containerPort: 80
+healthCheckPath: /
+replicas: 2
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPU: 70
+
+ingress:
+  host: ""
+  annotations: {}
